@@ -1,0 +1,10 @@
+package com.capgemini.model.entity;
+
+public class Book implements Serializable{
+	private Integer id;
+	private String title;
+	private String author;
+	private Integer availableCopies;
+	private Integer borrowedCopies;
+
+}

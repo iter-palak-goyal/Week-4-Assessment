@@ -1,0 +1,30 @@
+package com.capgemini.model.service;
+
+import java.io.Serializable;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.capgemini.model.entity.Book;
+import com.capgemini.model.repository.BookRepository;
+
+@Service
+public class BookService{
+	@Autowired
+	BookRepository repo;
+	
+	//Create
+	public Book addBook(Book book) {
+		book.setBorrowedCopies(0);
+		return repo.save(book);
+	}
+	public List<Book> getAllBooks() {
+		return repo.findAll();
+	}
+	
+	public Book getBook(Integer id) {
+		return repo.findById(id);
+	}
+
+}
